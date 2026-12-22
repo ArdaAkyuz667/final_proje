@@ -1,0 +1,13 @@
+<nav class="ust" aria-label="Ana menü">
+  <a class="logo" href="{{ url_for('ana_sayfa') }}"><i></i>Kara Kartal <span>1903</span></a>
+  <button class="mb" type="button" aria-label="Menü" aria-expanded="false">☰</button>
+  <ul id="mn">
+    <li><a href="{{ url_for('ana_sayfa') }}"{% if aktif_sayfa == 'ana_sayfa' %} aria-current="page"{% endif %}>Ana Sayfa</a></li>
+    <li><a href="{{ url_for('etkinlikler') }}"{% if aktif_sayfa == 'etkinlikler' %} aria-current="page"{% endif %}>Maç Takvimi</a></li>
+    <li><a href="{{ url_for('kupalar') }}"{% if aktif_sayfa == 'kupalar' %} aria-current="page"{% endif %}>Kupalar</a></li>
+    <li><a href="{{ url_for('icerikler') }}"{% if aktif_sayfa == 'icerikler' %} aria-current="page"{% endif %}>İçerikler</a></li>
+    <li><a href="{{ url_for('hakkinda') }}"{% if aktif_sayfa == 'hakkinda' %} aria-current="page"{% endif %}>Hakkında</a></li>
+    <li><a href="{{ url_for('taraftar') }}"{% if aktif_sayfa == 'taraftar' %} aria-current="page"{% endif %}>Taraftar Köşesi</a></li>
+    <li><button class="tema" id="temaBtn" type="button">🌙 Koyu Tema</button></li>
+  </ul>
+</nav>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Beşiktaş JK 2026/2027 ilk 11 kadro kurucu, bilgi yarışması, maç günü hazırlık listesi ve PNG dijital taraftar kartı oluşturucu.">
+  <title>Taraftar Köşesi | Kara Kartal 1903</title>
+  <script>try{if(localStorage.getItem("tema")==="koyu")document.documentElement.dataset.tema="koyu"}catch(e){}</script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip" href="#icerik">Ana içeriğe geç</a>
+  {% set aktif_sayfa = 'taraftar' %}
+  {% include '_navigation.html' %}
+
+  <header class="hero kucuk">
+    <span class="rozet">2026–2027 Kadrosu</span>
+    <h1>Taraftar Köşesi &amp; Kadro Kurucu</h1>
+    <p>Güncel 2026/2027 A Takım oyuncu kartlarına tıklayarak kendi ilk 11'ini sahaya diz, bilgi yarışmasını çöz ve taraftar kartını indir.</p>
+  </header>
+
+  <main id="icerik">
+    <section>
+      <div class="baslik-satir">
+        <h2>⚽ 2026/2027 İlk 11 Kadro Kurucu</h2>
+        <span class="etiket lig">Tıklanabilir Oyuncu Kartları</span>
+      </div>
+      <div class="grid-2">
+        <div class="saha-kolon">
+          <div class="saha" id="futbolSahasi"></div>
+          <div class="yedekler">
+            <div class="yedekler-baslik">
+              <h3>🪑 Yedekler</h3>
+              <span class="etiket lig"><span id="yedekSayi">0</span> oyuncu</span>
+            </div>
+            <div class="yedek-liste" id="yedekListesi"></div>
+          </div>
+        </div>
+
+        <div class="kart" style="gap:0.9rem">
+          <h3>Taktik ve Oyuncu Kartları</h3>
+          <p>Sahadaki bir oyuncuya tıkla, ardından <strong>yedeklerden</strong> ya da aşağıdaki <strong>oyuncu kartlarından</strong> birine bas: oyuncular yer değiştirir, çıkan oyuncu yedeğe iner.</p>
+
+          <div>
+            <p class="alan-baslik" id="dizilisBaslik"><strong>1. Diziliş (Formasyon) Kartı Seç</strong></p>
+            <div class="mini-kart-grid" id="dizilisKartlari" role="group" aria-labelledby="dizilisBaslik" style="margin-top:0.35rem">
+              <div class="kart mini-secim aktif-kart" role="button" tabindex="0" data-dizilis="4-2-3-1"><strong>4-2-3-1</strong><span>Standart</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-dizilis="4-1-4-1"><strong>4-1-4-1</strong><span>Son Maç</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-dizilis="4-3-3"><strong>4-3-3</strong><span>Hücum</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-dizilis="4-4-2"><strong>4-4-2</strong><span>Çift Forvet</span></div>
+            </div>
+          </div>
+
+          <div>
+            <p class="alan-baslik" id="havuzBaslik"><strong>2. 2026/27 Kadrosundan Oyuncu Kartına Bas</strong></p>
+            <div class="mini-kart-grid kaydir" id="hazirOyuncuKartlari" role="group" aria-labelledby="havuzBaslik" style="margin-top:0.35rem">
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="1|A. Nübel"><strong>#1</strong><span>A. Nübel (KL)</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="80|Doğan Alemdar"><strong>#80</strong><span>Doğan Alemdar</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="62|M. Murillo"><strong>#62</strong><span>M. Murillo (DF)</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="12|E. Agbadou"><strong>#12</strong><span>E. Agbadou (DF)</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="53|Emirhan Topçu"><strong>#53</strong><span>Emirhan Topçu</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="35|Tiago Djaló"><strong>#35</strong><span>Tiago Djaló</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="33|Rıdvan Yılmaz"><strong>#33</strong><span>Rıdvan Yılmaz</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="22|Taylan Bulut"><strong>#22</strong><span>Taylan Bulut</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="58|Yasin Özcan"><strong>#58</strong><span>Yasin Özcan</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="11|K. Ouattara"><strong>#11</strong><span>K. Ouattara</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="4|W. Ndidi"><strong>#4</strong><span>W. Ndidi (OS)</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="6|Salih Özcan"><strong>#6</strong><span>Salih Özcan</span></div>
+              <div class="kart mini-secim aktif-kart" role="button" tabindex="0" data-oyuncu="10|Orkun Kökçü"><strong>#10</strong><span>Orkun Kökçü</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="15|J. Olaitan"><strong>#15</strong><span>J. Olaitan</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="21|F. Miretti"><strong>#21</strong><span>F. Miretti</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="8|Kartal Kayra"><strong>#8</strong><span>Kartal Kayra</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="29|İlhan Fakılı"><strong>#29</strong><span>İlhan Fakılı</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="18|V. Černý"><strong>#18</strong><span>V. Černý (HÜC)</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="19|L. Trossard"><strong>#19</strong><span>L. Trossard</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="7|M. Rashica"><strong>#7</strong><span>M. Rashica</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="17|Ernest Poku"><strong>#17</strong><span>Ernest Poku</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="28|D. Vlahović"><strong>#28</strong><span>D. Vlahović</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="9|Oh Hyeon-gyu"><strong>#9</strong><span>Oh Hyeon-gyu</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="90|Semih Kılıçsoy"><strong>#90</strong><span>Semih Kılıçsoy</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-oyuncu="91|M. Hekimoğlu"><strong>#91</strong><span>M. Hekimoğlu</span></div>
+            </div>
+          </div>
+
+          <form id="oyuncuGuncelleForm" style="display:grid;gap:0.75rem">
+            <div style="display:grid;grid-template-columns:1fr 90px;gap:0.6rem">
+              <div>
+                <label for="oyuncuAdInput"><strong>Özel Oyuncu Adı</strong></label>
+                <input type="text" id="oyuncuAdInput" value="Orkun Kökçü" maxlength="16">
+              </div>
+              <div>
+                <label for="oyuncuNoInput"><strong>Numara</strong></label>
+                <input type="number" id="oyuncuNoInput" value="10" min="1" max="99">
+              </div>
+            </div>
+            <small id="kadroUyari" class="kadro-uyari" role="status" aria-live="polite"></small>
+            <div style="display:flex;gap:0.5rem">
+              <button class="btn kirmizi" style="flex:1" type="submit">Sahadaki Oyuncuyu Güncelle</button>
+              <button class="btn bos" id="kadroSifirla" type="button">Sıfırla</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div>
+        <div class="baslik-satir">
+          <h2>Bilgi Yarışması</h2>
+        </div>
+        <div id="quiz"></div>
+      </div>
+
+      <div>
+        <div class="baslik-satir">
+          <h2>Maç Günü Hazırlık Kartları</h2>
+        </div>
+        <div class="kontrol-kart-liste" id="hazirlikListesi">
+          <label class="kart kontrol-kart tamam">
+            <input type="checkbox" checked>
+            <span>Passo biletini ve kimliğini kontrol et</span>
+          </label>
+          <label class="kart kontrol-kart">
+            <input type="checkbox">
+            <span>Siyah-beyaz formanı ve atkını al</span>
+          </label>
+          <label class="kart kontrol-kart">
+            <input type="checkbox">
+            <span>Telefonunu %100 şarj et</span>
+          </label>
+          <label class="kart kontrol-kart">
+            <input type="checkbox">
+            <span>Maçtan 2 saat önce Tüpraş Stadyumu / Ağaçlı Yol'da ol</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="baslik-satir">
+        <h2>🪪 Dijital Taraftar Kartı Oluşturucu</h2>
+      </div>
+      <div class="grid-2">
+        <div class="kart" style="gap:0.85rem">
+          <div>
+            <label for="kad"><strong>Taraftar Adı Soyadı</strong></label>
+            <input type="text" id="kad" value="ARDA AKYÜZ" maxlength="18">
+          </div>
+          <div>
+            <label for="kno"><strong>Forma Numarası</strong></label>
+            <input type="number" id="kno" value="10" min="1" max="99">
+          </div>
+          <div>
+            <p class="alan-baslik" id="unvanBaslik"><strong>Tribün Unvan Kartı Seç</strong></p>
+            <input type="hidden" id="kunvan" value="Kapalı Tribün Üyesi">
+            <div class="mini-kart-grid" id="unvanKartlari" role="group" aria-labelledby="unvanBaslik" style="margin-top:0.35rem">
+              <div class="kart mini-secim aktif-kart" role="button" tabindex="0" data-unvan="Kapalı Tribün Üyesi"><strong>Kapalı</strong><span>Tribün Üyesi</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-unvan="1903 Divan &amp; Kongre"><strong>1903</strong><span>Divan &amp; Kongre</span></div>
+              <div class="kart mini-secim" role="button" tabindex="0" data-unvan="Deplasman Kartalı"><strong>Deplasman</strong><span>Kartalı</span></div>
+            </div>
+          </div>
+          <button class="btn kirmizi" id="kindir" type="button">📥 Kartı PNG Olarak İndir</button>
+        </div>
+
+        <div>
+          <canvas id="kcanvas" width="560" height="320" aria-label="Dijital taraftar kartı önizlemesi"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

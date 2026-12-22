@@ -47,6 +47,21 @@ def icerikler():
     return render_template("icerikler.html")
 
 
+@app.get("/etkinlikler")
+def etkinlikler():
+    return render_template("etkinlikler.html")
+
+
+@app.get("/kupalar")
+def kupalar():
+    return render_template("kupalar.html")
+
+
+@app.get("/taraftar")
+def taraftar():
+    return render_template("taraftar.html")
+
+
 @app.get("/ekle")
 def ekle():
     return redirect(url_for("hakkinda", _anchor="icerik-ekle"))

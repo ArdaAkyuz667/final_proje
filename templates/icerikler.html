@@ -10,16 +10,8 @@
 </head>
 <body>
   <a class="skip" href="#icerik">Ana içeriğe geç</a>
-  <nav class="ust" aria-label="Ana menü">
-    <a class="logo" href="{{ url_for('ana_sayfa') }}"><i></i>Kara Kartal <span>1903</span></a>
-    <button class="mb" type="button" aria-label="Menü" aria-expanded="false">☰</button>
-    <ul id="mn">
-      <li><a href="{{ url_for('ana_sayfa') }}">Ana Sayfa</a></li>
-      <li><a href="{{ url_for('icerikler') }}" aria-current="page">İçerikler</a></li>
-      <li><a href="{{ url_for('hakkinda') }}">Hakkında</a></li>
-      <li><button class="tema" id="temaBtn" type="button">🌙 Koyu Tema</button></li>
-    </ul>
-  </nav>
+  {% set aktif_sayfa = 'icerikler' %}
+  {% include '_navigation.html' %}
 
   <header class="hero kucuk">
     <span class="rozet">Efsaneler, Kurucular ve Simgeler</span>
@@ -46,14 +38,7 @@
     </section>
   </main>
 
-  <footer>
-    <p>
-      <a href="{{ url_for('ana_sayfa') }}">Ana Sayfa</a> •
-      <a href="{{ url_for('icerikler') }}">İçerikler</a> •
-      <a href="{{ url_for('hakkinda') }}">Hakkında</a>
-    </p>
-    <p style="margin-top:0.6rem">Resmî olmayan taraftar sitesidir. &copy; 2026 Kara Kartal 1903</p>
-  </footer>
+  {% include '_footer.html' %}
   <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

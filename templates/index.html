@@ -10,16 +10,8 @@
 </head>
 <body>
   <a class="skip" href="#icerik">Ana içeriğe geç</a>
-  <nav class="ust" aria-label="Ana menü">
-    <a class="logo" href="{{ url_for('ana_sayfa') }}"><i></i>Kara Kartal <span>1903</span></a>
-    <button class="mb" type="button" aria-label="Menü" aria-expanded="false">☰</button>
-    <ul id="mn">
-      <li><a href="{{ url_for('ana_sayfa') }}" aria-current="page">Ana Sayfa</a></li>
-      <li><a href="{{ url_for('icerikler') }}">İçerikler</a></li>
-      <li><a href="{{ url_for('hakkinda') }}">Hakkında</a></li>
-      <li><button class="tema" id="temaBtn" type="button">🌙 Koyu Tema</button></li>
-    </ul>
-  </nav>
+  {% set aktif_sayfa = 'ana_sayfa' %}
+  {% include '_navigation.html' %}
 
   <header class="hero">
     <span class="rozet">Siyah Beyaz Tek Yürek</span>
@@ -27,8 +19,8 @@
     <p>2026/2027 sezonu güncel Süper Lig puan durumu, maç fikstürü, kupa müzesi ve kulüp tarihi tek adreste.</p>
     <p><strong>Kime hitap ediyor?</strong> Güncel fikstürü, puan durumunu ve kulüp tarihini tek yerden takip etmek isteyen Beşiktaş taraftarlarına.</p>
     <div class="hero-aksiyon">
-      <a class="btn kirmizi" href="#maclar">📅 Güncel Fikstürü İncele</a>
-      <a class="btn bos" href="{{ url_for('hakkinda') }}">ℹ️ Site Hakkında</a>
+      <a class="btn kirmizi" href="{{ url_for('etkinlikler') }}">📅 Güncel Fikstürü İncele</a>
+      <a class="btn bos" href="{{ url_for('taraftar') }}">⚽ 2026/27 İlk 11'ini Kur</a>
       <a class="btn bos" href="{{ url_for('icerikler') }}">🔎 İçeriklerde Ara</a>
     </div>
 
@@ -210,7 +202,7 @@
     <section id="maclar">
       <div class="baslik-satir">
         <h2>Aralık 2026 – Ocak 2027 Maç Kartlarımız</h2>
-        <a class="btn bos" href="#maclar">Tüm Sezon Fikstürü (13 Maç) →</a>
+        <a class="btn bos" href="{{ url_for('etkinlikler') }}">Tüm Sezon Fikstürü (13 Maç) →</a>
       </div>
 
       <div class="mac-grid" id="anaMacListe"></div>
@@ -245,7 +237,7 @@
         <h2>Rakamlarla Beşiktaş JK</h2>
       </div>
       <div class="grid-3">
-        <a class="kart vurgu icerik-kart" href="#kupalar">
+        <a class="kart vurgu icerik-kart" href="{{ url_for('kupalar') }}">
           <img class="kupa-gorsel" src="{{ url_for('static', filename='img/Ligk.jpeg') }}" width="800" height="500" loading="lazy" alt="Süper Lig Şampiyonluk Kupası">
           <div class="icerik-govde">
             <span class="say">16</span>
@@ -253,7 +245,7 @@
             <p>Göğsümüzdeki 3 yıldızın ve tek namağlup şampiyonluğun öyküsü.</p>
           </div>
         </a>
-        <a class="kart icerik-kart" href="#kupalar">
+        <a class="kart icerik-kart" href="{{ url_for('kupalar') }}">
           <img class="kupa-gorsel" src="{{ url_for('static', filename='img/Türkiyekupası.jpeg') }}" width="800" height="500" loading="lazy" alt="Türkiye Kupası">
           <div class="icerik-govde">
             <span class="say">11</span>
@@ -273,14 +265,7 @@
     </section>
   </main>
 
-  <footer>
-    <p>
-      <a href="{{ url_for('ana_sayfa') }}">Ana Sayfa</a> •
-      <a href="{{ url_for('icerikler') }}">İçerikler</a> •
-      <a href="{{ url_for('hakkinda') }}">Hakkında</a>
-    </p>
-    <p style="margin-top:0.6rem">Resmî olmayan taraftar sitesidir. &copy; 2026 Kara Kartal 1903</p>
-  </footer>
+  {% include '_footer.html' %}
   <script src="{{ url_for('static', filename='script.js') }}"></script>
   <script src="{{ url_for('static', filename='fikstur.js') }}"></script>
 </body>

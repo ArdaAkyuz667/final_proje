@@ -1,0 +1,7 @@
+CREATE TABLE icerik (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    baslik TEXT NOT NULL,
+    aciklama TEXT NOT NULL,
+    bilgi TEXT,
+    olusturma TEXT DEFAULT CURRENT_TIMESTAMP
+);

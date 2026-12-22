@@ -902,28 +902,61 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const iletisimForm = $('#iletisimForm');
   if (iletisimForm) {
-    iletisimForm.onsubmit = (e) => {
+    iletisimForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const durum = $('#durum');
-      const ham = depoOku('bjk_iletisim_mesajlari', []);
-      const liste = Array.isArray(ham) ? ham : [];
-      liste.unshift({
-        ad: $('#i-ad')?.value.trim() || '',
-        eposta: $('#i-eposta')?.value.trim() || '',
-        mesaj: $('#i-mesaj')?.value.trim() || '',
-        tarih: new Date().toISOString()
-      });
-      const kaydedildi = depoYaz('bjk_iletisim_mesajlari', liste);
-      if (kaydedildi) {
-        durum.style.color = 'var(--green)';
-        durum.textContent = '✅ Mesajınız başarıyla kaydedildi! Teşekkür ederiz.';
-        iletisimForm.reset();
-      } else {
-        durum.style.color = 'var(--red)';
-        durum.textContent = '❌ Mesaj kaydedilemedi. Lütfen tarayıcı depolama izninizi kontrol edin veya e-posta bağlantısını kullanın.';
+      const adEl = $('#i-ad');
+      const epostaEl = $('#i-eposta');
+      const mesajEl = $('#i-mesaj');
+      const kaydetBtn = iletisimForm.querySelector('button[type="submit"]');
+      if (!durum || !adEl || !epostaEl || !mesajEl || !kaydetBtn) {
+        console.error('İletişim formu için gerekli alanlar bulunamadı.');
+        return;
       }
-    };
-  }const sahaEl = $('#futbolSahasi');
+
+      const goster = (metin, renk) => {
+        durum.style.color = renk;
+        durum.textContent = metin;
+      };
+      const veri = {
+        ad_soyad: adEl.value.trim(),
+        eposta: epostaEl.value.trim(),
+        mesaj: mesajEl.value.trim()
+      };
+      if (!veri.ad_soyad || !veri.eposta || !veri.mesaj) {
+        goster('Ad soyad, e-posta ve mesaj alanlarının tümünü doldurun.', 'var(--red)');
+        return;
+      }
+      if (!epostaEl.checkValidity()) {
+        goster('Geçerli bir e-posta adresi girin.', 'var(--red)');
+        epostaEl.focus();
+        return;
+      }
+
+      kaydetBtn.disabled = true;
+      try {
+        const response = await fetch('/api/iletisim', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(veri)
+        });
+        const sonuc = await response.json();
+        if (!response.ok) {
+          goster(sonuc.hata || 'Mesaj kaydedilemedi. Lütfen tekrar deneyin.', 'var(--red)');
+          return;
+        }
+        goster('✅ Mesajınız başarıyla kaydedildi. Teşekkür ederiz.', 'var(--green)');
+        iletisimForm.reset();
+      } catch (hata) {
+        console.error('İletişim mesajı gönderilemedi:', hata);
+        goster('Sunucuya ulaşılamadı. Lütfen bağlantınızı kontrol edip tekrar deneyin.', 'var(--red)');
+      } finally {
+        kaydetBtn.disabled = false;
+      }
+    });
+  }
+
+  const sahaEl = $('#futbolSahasi');
   if (sahaEl) {
     const OYUNCU_FOTO = {
       'A. Nübel': '/static/img/nubel.jpeg',

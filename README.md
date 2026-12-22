@@ -20,7 +20,7 @@ Kara Kartal 1903, Beşiktaş JK taraftarlarına hitap eden bir web sitesidir. Zi
 | Hakkında | `templates/hakkinda.html` | Proje ve stadyum rehberi, iletişim formu |
 | Taraftar Köşesi | `templates/taraftar.html` | Kadro kurucu, bilgi yarışması, hazırlık listesi ve dijital taraftar kartı |
 
-Flask sayfaları ortak gezinme menüsünü ve `static/style.css` dosyasını kullanır. İletişim formu Hakkında sayfasındadır; mesajlar tarayıcı depolamasına kaydedilir.
+Flask sayfaları ortak gezinme menüsünü ve `static/style.css` dosyasını kullanır. Hakkında sayfasındaki iletişim formu mesajları, içeriklerden ayrı olan `iletisim_mesaji` tablosunda saklar.
 
 ## Arama özelliği (İçerikler sayfası)
 
@@ -47,7 +47,7 @@ GitHub Student Developer Pack üzerinden kullanılan GitHub Codespaces'te yaşan
 4. Sunucuyu başlatın: `python app.py`
 5. `http://127.0.0.1:5000` adresini açın.
 
-Flask ve SQLite kullanılır. Veritabanı `data/site.db` konumunda tutulur. `app.py`, veritabanı yoksa şemayı otomatik oluşturur. Örnek kayıtları baştan yüklemek için `python seed.py` komutunu çalıştırın; bu komut mevcut veritabanını sıfırlar.
+Flask ve SQLite kullanılır. Veritabanı `data/site.db` konumunda tutulur. `app.py`, başlangıçta eksik tabloları mevcut verileri silmeden oluşturur. Örnek kayıtları baştan yüklemek için `python seed.py` komutunu çalıştırın; bu komut veritabanını sıfırlar ve iletişim mesajlarını da siler.
 
 ## Klasör yapısı
 

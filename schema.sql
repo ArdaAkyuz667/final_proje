@@ -1,7 +1,15 @@
-CREATE TABLE icerik (
+CREATE TABLE IF NOT EXISTS icerik (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     baslik TEXT NOT NULL,
     aciklama TEXT NOT NULL,
     bilgi TEXT,
+    olusturma TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS iletisim_mesaji (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ad_soyad TEXT NOT NULL,
+    eposta TEXT NOT NULL,
+    mesaj TEXT NOT NULL,
     olusturma TEXT DEFAULT CURRENT_TIMESTAMP
 );

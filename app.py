@@ -2,7 +2,7 @@ import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, redirect, render_template, request, url_for
 
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -49,7 +49,7 @@ def icerikler():
 
 @app.get("/ekle")
 def ekle():
-    return render_template("ekle.html")
+    return redirect(url_for("hakkinda", _anchor="icerik-ekle"))
 
 
 @app.get("/hakkinda")

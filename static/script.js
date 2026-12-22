@@ -570,148 +570,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      document.addEventListener('DOMContentLoaded', () => {
-        const liste = document.getElementById('liste');
-        const arama = document.getElementById('arama');
-        const temizle = document.getElementById('temizle');
-        const sayac = document.getElementById('sayac');
-        const bosMesaj = document.getElementById('bosMesaj');
-        const form = document.getElementById('aramaForm');
-
-        if (!liste || !arama || !temizle || !sayac || !bosMesaj || !form) return;
-
-        const gorseller = {
-          'Süleyman Seba': ['SüleymanSeba.jpeg', 'Onursal Başkan'],
-          'Baba Hakkı': ['Hakkı.jpeg', 'Kaptan & Başkan'],
-          'Şeref Bey': ['SerefBey.jpeg', 'Futbolun Kurucusu'],
-          'Sergen Yalçın': ['Sergen.jpeg', 'Efsane 10 Numara'],
-          'Gordon Milne': ['GordanMilne.jpeg', 'Namağlup Şampiyon TD'],
-          'Tüpraş Stadyumu': ['tupraş.jpeg', 'Mekân & Mabed']
-        };
-        let kayitlar = [];
-        let yuklendi = false;
-
-        const normalize = (metin) => metin.trim().toLocaleLowerCase('tr-TR');
-
-        const sayaciGuncelle = (gorunen) => {
-          const deger = sayac.querySelector('strong');
-          if (deger) deger.textContent = `${gorunen} / ${kayitlar.length}`;
-        };
-
-        const filtrele = () => {
-          const sorgu = normalize(arama.value);
-          let gorunen = 0;
-
-          liste.querySelectorAll('.icerik-kart').forEach((kart) => {
-            const baslik = kart.dataset.baslik || '';
-            const eslesme = !sorgu || normalize(baslik).includes(sorgu);
-            kart.hidden = !eslesme;
-            if (eslesme) gorunen++;
-          });
-
-          sayaciGuncelle(gorunen);
-          bosMesaj.hidden = gorunen !== 0 || !yuklendi;
-        };
-
-        const kartOlustur = (kayit) => {
-          const kart = document.createElement('article');
-          kart.className = 'kart icerik-kart';
-          kart.dataset.baslik = kayit.baslik;
-
-          const gorselBilgisi = gorseller[kayit.baslik];
-          if (gorselBilgisi) {
-            const img = document.createElement('img');
-            img.src = `/static/img/${gorselBilgisi[0]}`;
-            img.width = 800;
-            img.height = 600;
-            img.loading = 'lazy';
-            img.alt = gorselBilgisi[1];
-            kart.appendChild(img);
-
-            const govde = document.createElement('div');
-            govde.className = 'icerik-govde';
-            const etiket = document.createElement('span');
-            etiket.className = 'etiket lig';
-            etiket.textContent = gorselBilgisi[1];
-            govde.appendChild(etiket);
-            govde.appendChild(kartMetniOlustur(kayit));
-            kart.appendChild(govde);
-          } else {
-            const govde = document.createElement('div');
-            govde.className = 'icerik-govde';
-            govde.appendChild(kartMetniOlustur(kayit));
-            kart.appendChild(govde);
-          }
-
-          return kart;
-        };
-
-        const kartMetniOlustur = (kayit) => {
-          const metin = document.createDocumentFragment();
-          const baslik = document.createElement('h2');
-          baslik.textContent = kayit.baslik;
-
-          const aciklama = document.createElement('p');
-          aciklama.textContent = kayit.aciklama;
-
-          const bilgi = document.createElement('p');
-          bilgi.className = 'bilgi';
-          const bilgiBasligi = document.createElement('strong');
-          bilgiBasligi.textContent = 'Bilgi: ';
-          bilgi.append(bilgiBasligi, kayit.bilgi || 'Ek bilgi bulunmuyor.');
-
-          metin.append(baslik, aciklama, bilgi);
-          return metin;
-        };
-
-        const yukle = async () => {
-          liste.setAttribute('aria-busy', 'true');
-          try {
-            const yanit = await fetch('/api/icerikler');
-            if (!yanit.ok) {
-              throw new Error(`İçerikler alınamadı (HTTP ${yanit.status}).`);
-            }
-
-            const veri = await yanit.json();
-            if (!Array.isArray(veri) || veri.some((kayit) =>
-              !kayit || typeof kayit.baslik !== 'string' ||
-              typeof kayit.aciklama !== 'string'
-            )) {
-              throw new Error('İçerik yanıtı beklenen biçimde değil.');
-            }
-
-            kayitlar = veri;
-            yuklendi = true;
-            const kartlar = document.createDocumentFragment();
-            kayitlar.forEach((kayit) => kartlar.appendChild(kartOlustur(kayit)));
-            liste.replaceChildren(kartlar);
-            filtrele();
-          } catch (hata) {
-            bosMesaj.textContent = 'İçerikler yüklenemedi. Lütfen daha sonra tekrar deneyin.';
-            bosMesaj.hidden = false;
-            sayaciGuncelle(0);
-            console.error(hata);
-          } finally {
-            liste.setAttribute('aria-busy', 'false');
-          }
-        };
-
-        arama.addEventListener('input', filtrele);
-        temizle.addEventListener('click', () => {
-          arama.value = '';
-          filtrele();
-          arama.focus();
-        });
-        form.addEventListener('submit', (olay) => {
-          olay.preventDefault();
-        });
-
-        const parametre = new URLSearchParams(window.location.search).get('ara');
-        if (parametre) arama.value = parametre;
-
-        yukle();
-      });
-
       sayimYaz(eslesenler.length, macBilgi.length);
       const bosEl = $('#bos');
       if (bosEl) bosEl.hidden = eslesenler.length !== 0;
@@ -1528,5 +1386,202 @@ document.addEventListener('DOMContentLoaded', () => {
         a.click();
       };
     }
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const liste = document.getElementById('liste');
+  const arama = document.getElementById('arama');
+  const temizle = document.getElementById('temizle');
+  const sayac = document.getElementById('sayac');
+  const bosMesaj = document.getElementById('bosMesaj');
+  const aramaForm = document.getElementById('aramaForm');
+
+  if (liste && arama && temizle && sayac && bosMesaj && aramaForm) {
+    const gorseller = {
+      'Süleyman Seba': ['SüleymanSeba.jpeg', 'Onursal Başkan'],
+      'Baba Hakkı': ['Hakkı.jpeg', 'Kaptan & Başkan'],
+      'Şeref Bey': ['SerefBey.jpeg', 'Futbolun Kurucusu'],
+      'Sergen Yalçın': ['Sergen.jpeg', 'Efsane 10 Numara'],
+      'Gordon Milne': ['GordanMilne.jpeg', 'Namağlup Şampiyon TD'],
+      'Tüpraş Stadyumu': ['tupraş.jpeg', 'Mekân & Mabed']
+    };
+    let kayitlar = [];
+    let yuklendi = false;
+
+    const normalize = (metin) => metin.trim().toLocaleLowerCase('tr-TR');
+
+    const sayaciGuncelle = (gorunen) => {
+      const deger = sayac.querySelector('strong');
+      if (deger) deger.textContent = `${gorunen} / ${kayitlar.length}`;
+    };
+
+    const filtrele = () => {
+      const sorgu = normalize(arama.value);
+      let gorunen = 0;
+
+      liste.querySelectorAll('.icerik-kart').forEach((kart) => {
+        const baslik = kart.dataset.baslik || '';
+        const eslesme = !sorgu || normalize(baslik).includes(sorgu);
+        kart.hidden = !eslesme;
+        if (eslesme) gorunen++;
+      });
+
+      sayaciGuncelle(gorunen);
+      bosMesaj.hidden = gorunen !== 0 || !yuklendi;
+    };
+
+    const kartMetniOlustur = (kayit) => {
+      const metin = document.createDocumentFragment();
+      const baslik = document.createElement('h2');
+      baslik.textContent = kayit.baslik;
+
+      const aciklama = document.createElement('p');
+      aciklama.textContent = kayit.aciklama;
+
+      const bilgi = document.createElement('p');
+      bilgi.className = 'bilgi';
+      const bilgiBasligi = document.createElement('strong');
+      bilgiBasligi.textContent = 'Bilgi: ';
+      bilgi.append(bilgiBasligi, kayit.bilgi || 'Ek bilgi bulunmuyor.');
+
+      metin.append(baslik, aciklama, bilgi);
+      return metin;
+    };
+
+    const kartOlustur = (kayit) => {
+      const kart = document.createElement('article');
+      kart.className = 'kart icerik-kart';
+      kart.dataset.baslik = kayit.baslik;
+
+      const gorselBilgisi = gorseller[kayit.baslik];
+      const govde = document.createElement('div');
+      govde.className = 'icerik-govde';
+
+      if (gorselBilgisi) {
+        const img = document.createElement('img');
+        img.src = `/static/img/${gorselBilgisi[0]}`;
+        img.width = 800;
+        img.height = 600;
+        img.loading = 'lazy';
+        img.alt = gorselBilgisi[1];
+        kart.appendChild(img);
+
+        const etiket = document.createElement('span');
+        etiket.className = 'etiket lig';
+        etiket.textContent = gorselBilgisi[1];
+        govde.appendChild(etiket);
+      }
+
+      govde.appendChild(kartMetniOlustur(kayit));
+      kart.appendChild(govde);
+      return kart;
+    };
+
+    const yukle = async () => {
+      liste.setAttribute('aria-busy', 'true');
+      try {
+        const yanit = await fetch('/api/icerikler');
+        if (!yanit.ok) {
+          throw new Error(`İçerikler alınamadı (HTTP ${yanit.status}).`);
+        }
+
+        const veri = await yanit.json();
+        if (!Array.isArray(veri) || veri.some((kayit) =>
+          !kayit || typeof kayit.baslik !== 'string' ||
+          typeof kayit.aciklama !== 'string'
+        )) {
+          throw new Error('İçerik yanıtı beklenen biçimde değil.');
+        }
+
+        kayitlar = veri;
+        yuklendi = true;
+        const kartlar = document.createDocumentFragment();
+        kayitlar.forEach((kayit) => kartlar.appendChild(kartOlustur(kayit)));
+        liste.replaceChildren(kartlar);
+        filtrele();
+      } catch (hata) {
+        bosMesaj.textContent = 'İçerikler yüklenemedi. Lütfen daha sonra tekrar deneyin.';
+        bosMesaj.hidden = false;
+        sayaciGuncelle(0);
+        console.error(hata);
+      } finally {
+        liste.setAttribute('aria-busy', 'false');
+      }
+    };
+
+    arama.addEventListener('input', filtrele);
+    temizle.addEventListener('click', () => {
+      arama.value = '';
+      filtrele();
+      arama.focus();
+    });
+    aramaForm.addEventListener('submit', (olay) => olay.preventDefault());
+
+    const parametre = new URLSearchParams(window.location.search).get('ara');
+    if (parametre) arama.value = parametre;
+    yukle();
+  }
+
+  const ekleForm = document.getElementById('icerikEkleForm');
+  if (ekleForm) {
+    const baslik = document.getElementById('baslik');
+    const aciklama = document.getElementById('aciklama');
+    const bilgi = document.getElementById('bilgi');
+    const mesaj = document.getElementById('ekleMesaj');
+    const kaydetBtn = ekleForm.querySelector('button[type="submit"]');
+
+    if (!baslik || !aciklama || !bilgi || !mesaj || !kaydetBtn) return;
+
+    const mesajGoster = (metin, renk) => {
+      mesaj.textContent = metin;
+      mesaj.style.color = renk;
+    };
+
+    ekleForm.addEventListener('submit', async (olay) => {
+      olay.preventDefault();
+      const temizBaslik = baslik.value.trim();
+
+      if (!temizBaslik) {
+        baslik.setAttribute('aria-invalid', 'true');
+        mesajGoster('Başlık alanı boş bırakılamaz.', 'var(--red)');
+        baslik.focus();
+        return;
+      }
+
+      baslik.removeAttribute('aria-invalid');
+      kaydetBtn.disabled = true;
+      mesajGoster('İçerik kaydediliyor…', 'var(--muted)');
+
+      try {
+        const yanit = await fetch('/api/icerikler', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            baslik: temizBaslik,
+            aciklama: aciklama.value,
+            bilgi: bilgi.value.trim() || null
+          })
+        });
+
+        let sonuc;
+        try {
+          sonuc = await yanit.json();
+        } catch {
+          throw new Error('Sunucudan geçerli bir yanıt alınamadı.');
+        }
+        if (!yanit.ok) {
+          throw new Error(sonuc.hata || 'İçerik kaydedilemedi.');
+        }
+
+        ekleForm.reset();
+        mesajGoster('İçerik başarıyla kaydedildi.', 'var(--green)');
+      } catch (hata) {
+        console.error(hata);
+        mesajGoster(`İçerik kaydedilemedi: ${hata.message}`, 'var(--red)');
+      } finally {
+        kaydetBtn.disabled = false;
+      }
+    });
   }
 });

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kara Kartal 1903 portalı, Tüpraş Stadyumu ulaşım rehberi ve içerik ekleme formu.">
+  <title>Hakkında &amp; Rehber | Kara Kartal 1903</title>
+  <script>try{if(localStorage.getItem("tema")==="koyu")document.documentElement.dataset.tema="koyu"}catch(e){}</script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip" href="#icerik">Ana içeriğe geç</a>
+  <nav class="ust" aria-label="Ana menü">
+    <a class="logo" href="{{ url_for('ana_sayfa') }}"><i></i>Kara Kartal <span>1903</span></a>
+    <button class="mb" type="button" aria-label="Menü" aria-expanded="false">☰</button>
+    <ul id="mn">
+      <li><a href="{{ url_for('ana_sayfa') }}">Ana Sayfa</a></li>
+      <li><a href="{{ url_for('icerikler') }}">İçerikler</a></li>
+      <li><a href="{{ url_for('hakkinda') }}" aria-current="page">Hakkında</a></li>
+      <li><button class="tema" id="temaBtn" type="button">🌙 Koyu Tema</button></li>
+    </ul>
+  </nav>
+
+  <header class="hero kucuk">
+    <span class="rozet">Proje Amacı &amp; Ziyaretçi Rehberi</span>
+    <h1>Hakkında ve Stadyum Rehberi</h1>
+    <p>Kara Kartal 1903 portalının hazırlanış amacı, taraftarlara sunduğu dijital araçlar ve maç günü stadyum ulaşım rehberi.</p>
+  </header>
+
+  <main id="icerik">
+    <section>
+      <div class="baslik-satir">
+        <h2>Proje Hakkında</h2>
+      </div>
+      <div class="grid-2">
+        <div class="kart">
+          <span class="etiket avrupa">Konuyu Seçme Gerekçem</span>
+          <h3>Neden Beşiktaş JK Taraftar Portalı?</h3>
+          <p>1903 yılında kurulan Türkiye'nin ilk tescilli spor kulübü Beşiktaş JK'nin zengin tarihini, efsanelerini ve 2026/2027 sezonu güncel fikstür/puan verilerini karmaşık ve reklam dolu spor siteleri yerine sade, hızlı ve erişilebilir tek bir çatı altında toplamak için bu konuyu seçtim.</p>
+          <p>Ayrıca futbol verilerinin dinamik yapısı; JavaScript ile anlık başlık arama, tarihe göre otomatik güncellenen maç kartları ve interaktif ilk 11 kurucu gibi özellikleri geliştirmek için çok uygun bir zemin sundu.</p>
+        </div>
+
+        <div class="kart">
+          <span class="etiket lig">Ziyaretçiye Katkısı</span>
+          <h3>Site Ziyaretçiye Nasıl Yardımcı Oluyor?</h3>
+          <p>Ziyaretçiler bu siteyi kullanarak şu ihtiyaçlarını saniyeler içinde karşılayabilir:</p>
+          <p>• <strong>Hızlı Başlık Araması:</strong> <a href="{{ url_for('icerikler') }}" style="color:var(--red);font-weight:700">İçerikler</a> sayfasında Türkçe karakter uyumlu arama kutusuyla kulüp efsanelerini ve simgelerini anında filtreleyebilir.</p>
+          <p>• <strong>Fikstür ve Geri Sayım:</strong> Sıradaki maça kalan süreyi canlı takip edebilir, maçları turnuva ve iç/dış saha kriterlerine göre süzebilir.</p>
+          <p>• <strong>İnteraktif Araçlar:</strong> Kendi 2026/27 ilk 11 kadrosunu dizip kaydedebilir ve ismine özel dijital taraftar kartını PNG olarak indirebilir.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div>
+        <div class="baslik-satir">
+          <h2>Tüpraş Stadyumu Ulaşım &amp; Müze Rehberi</h2>
+        </div>
+        <div class="rehber-liste">
+          <div class="kart rehber-kart" data-detay data-detay-etiket="Stadyum Bilgisi">
+            <img src="{{ url_for('static', filename='img/boğaz.jpeg') }}" width="800" height="500" loading="lazy" alt="Tüpraş Stadyumu ve İstanbul Boğazı manzarası">
+            <div class="rehber-metin">
+              <strong>🏟️ Kapasite &amp; Konum</strong>
+              <p>42.590 Koltuk • Vişnezade Mah., Dolmabahçe Cad., Beşiktaş / İstanbul</p>
+            </div>
+          </div>
+          <div class="kart rehber-kart" data-detay data-detay-etiket="Ulaşım Rehberi">
+            <img src="{{ url_for('static', filename='img/ulaşım.jpeg') }}" width="800" height="500" loading="lazy" alt="Tüpraş Stadyumu toplu taşıma ulaşımı">
+            <div class="rehber-metin">
+              <strong>🚇 Toplu Taşıma ile Ulaşım</strong>
+              <p>T1 Kabataş Tramvay ve F1 Füniküler durağına 5 dk, Beşiktaş Vapur İskelesine 8 dk, M2 Taksim Metro durağına 12 dk yürüme mesafesindedir.</p>
+            </div>
+          </div>
+          <div class="kart rehber-kart" data-detay data-detay-etiket="Müze Ziyareti">
+            <img src="{{ url_for('static', filename='img/müze.jpeg') }}" width="800" height="500" loading="lazy" alt="Beşiktaş JK Müzesi">
+            <div class="rehber-metin">
+              <strong>🏛️ Beşiktaş JK Müzesi Ziyaret Saatleri</strong>
+              <p>Pazartesi günleri ve resmî tatiller hariç her gün 10:00 – 18:00 saatleri arasında taraftarların ve ziyaretçilerin gezisine açıktır.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="baslik-satir">
+          <h2 id="icerik-ekle">İçerik Ekle</h2>
+        </div>
+        <div class="kart">
+          <span class="etiket lig">Yeni Kayıt</span>
+          <h3>İçerik Bilgileri</h3>
+          <p>Başlık, açıklama ve isteğe bağlı bilgiyi ekleyerek yeni içeriği veritabanına kaydet.</p>
+          <form id="icerikEkleForm" novalidate style="display:grid;gap:0.65rem;margin-top:0.35rem">
+            <div>
+              <label for="baslik"><strong>Başlık</strong></label>
+              <input type="text" id="baslik" name="baslik" autocomplete="off" aria-describedby="ekleMesaj">
+            </div>
+            <div>
+              <label for="aciklama"><strong>Açıklama</strong></label>
+              <textarea id="aciklama" name="aciklama" rows="4"></textarea>
+            </div>
+            <div>
+              <label for="bilgi"><strong>Bilgi</strong> (isteğe bağlı)</label>
+              <textarea id="bilgi" name="bilgi" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn kirmizi">İçeriği Kaydet</button>
+            <p id="ekleMesaj" role="status" aria-live="polite" style="min-height:1.5em;font-weight:700"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a href="{{ url_for('ana_sayfa') }}">Ana Sayfa</a> •
+      <a href="{{ url_for('icerikler') }}">İçerikler</a> •
+      <a href="{{ url_for('hakkinda') }}">Hakkında</a>
+    </p>
+    <p style="margin-top:0.6rem">Resmî olmayan taraftar sitesidir. &copy; 2026 Kara Kartal 1903</p>
+  </footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

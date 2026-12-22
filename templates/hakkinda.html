@@ -75,28 +75,33 @@
 
       <div>
         <div class="baslik-satir">
-          <h2 id="icerik-ekle">İçerik Ekle</h2>
+          <h2 id="iletisim">Bize Ulaş</h2>
         </div>
         <div class="kart">
-          <span class="etiket lig">Yeni Kayıt</span>
-          <h3>İçerik Bilgileri</h3>
-          <p>Başlık, açıklama ve isteğe bağlı bilgiyi ekleyerek yeni içeriği veritabanına kaydet.</p>
-          <form id="icerikEkleForm" novalidate style="display:grid;gap:0.65rem;margin-top:0.35rem">
+          <span class="etiket lig">İletişim</span>
+          <h3>Soru, Görüş ve Önerilerin İçin</h3>
+          <p>Site hakkındaki sorularını, görüşlerini veya önerilerini aşağıdaki formdan iletebilir ya da doğrudan e-posta gönderebilirsin.</p>
+          <form id="iletisimForm" style="display:grid;gap:0.65rem;margin-top:0.35rem">
             <div>
-              <label for="baslik"><strong>Başlık</strong></label>
-              <input type="text" id="baslik" name="baslik" autocomplete="off" aria-describedby="ekleMesaj">
+              <label for="i-ad"><strong>Adın Soyadın</strong></label>
+              <input type="text" id="i-ad" name="ad" maxlength="50" autocomplete="name" required>
             </div>
             <div>
-              <label for="aciklama"><strong>Açıklama</strong></label>
-              <textarea id="aciklama" name="aciklama" rows="4"></textarea>
+              <label for="i-eposta"><strong>E-posta adresin</strong></label>
+              <input type="email" id="i-eposta" name="eposta" maxlength="80" autocomplete="email" required>
             </div>
             <div>
-              <label for="bilgi"><strong>Bilgi</strong> (isteğe bağlı)</label>
-              <textarea id="bilgi" name="bilgi" rows="3"></textarea>
+              <label for="i-mesaj"><strong>Mesajın</strong></label>
+              <textarea id="i-mesaj" name="mesaj" rows="3" maxlength="400" required></textarea>
             </div>
-            <button type="submit" class="btn kirmizi">İçeriği Kaydet</button>
-            <p id="ekleMesaj" role="status" aria-live="polite" style="min-height:1.5em;font-weight:700"></p>
+            <button type="submit" class="btn kirmizi">Mesajı Kaydet</button>
+            <p id="durum" role="status" aria-live="polite" style="min-height:1.5em;font-weight:700"></p>
           </form>
+          <p style="font-size:0.84rem;margin-top:0.2rem">
+            Doğrudan Gmail ile yazmak için:
+            <a data-gmail-k="ardaakyuz477" data-gmail-d="gmail.com" data-konu="Kara Kartal 1903 Hakkında" href="#iletisimForm" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">E-posta adresini göster</a>
+            • <a data-mailto-k="ardaakyuz477" data-mailto-d="gmail.com" data-konu="Kara Kartal 1903 Hakkında" href="#iletisimForm" style="color:var(--red);font-weight:700">mail uygulamanla aç</a>
+          </p>
         </div>
       </div>
     </section>

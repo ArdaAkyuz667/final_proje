@@ -17,10 +17,10 @@ Kara Kartal 1903, Beşiktaş JK taraftarlarına hitap eden bir web sitesidir. Zi
 | Maç Takvimi | `templates/etkinlikler.html` | Turnuva, saha ve rakip/stadyum filtreleri |
 | Kupalar | `templates/kupalar.html` | Kupa kartları ve şampiyonluk sezonları |
 | İçerikler | `templates/icerikler.html` | SQLite kayıtları ve başlığa göre arama |
-| Hakkında | `templates/hakkinda.html` | Proje ve stadyum rehberi, içerik ekleme formu |
+| Hakkında | `templates/hakkinda.html` | Proje ve stadyum rehberi, iletişim formu |
 | Taraftar Köşesi | `templates/taraftar.html` | Kadro kurucu, bilgi yarışması, hazırlık listesi ve dijital taraftar kartı |
 
-Flask sayfaları ortak gezinme menüsünü ve `static/style.css` dosyasını kullanır. İçerik ekleme formu Hakkında sayfasındadır.
+Flask sayfaları ortak gezinme menüsünü ve `static/style.css` dosyasını kullanır. İletişim formu Hakkında sayfasındadır; mesajlar tarayıcı depolamasına kaydedilir.
 
 ## Arama özelliği (İçerikler sayfası)
 

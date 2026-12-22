@@ -64,7 +64,7 @@ def taraftar():
 
 @app.get("/ekle")
 def ekle():
-    return redirect(url_for("hakkinda", _anchor="icerik-ekle"))
+    return redirect(url_for("hakkinda", _anchor="iletisim"))
 
 
 @app.get("/hakkinda")

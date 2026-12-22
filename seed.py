@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 
@@ -46,15 +47,16 @@ def seed_database():
     schema = SCHEMA_PATH.read_text(encoding="utf-8")
     DATABASE_PATH.unlink(missing_ok=True)
 
-    with sqlite3.connect(DATABASE_PATH) as connection:
-        connection.executescript(schema)
-        connection.executemany(
-            """
-            INSERT INTO icerik (baslik, aciklama, bilgi)
-            VALUES (?, ?, ?)
-            """,
-            SEED_RECORDS,
-        )
+    with closing(sqlite3.connect(DATABASE_PATH)) as connection:
+        with connection:
+            connection.executescript(schema)
+            connection.executemany(
+                """
+                INSERT INTO icerik (baslik, aciklama, bilgi)
+                VALUES (?, ?, ?)
+                """,
+                SEED_RECORDS,
+            )
 
 
 if __name__ == "__main__":

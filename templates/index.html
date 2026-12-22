@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kara Kartal 1903: 2026/2027 sezonu Beşiktaş JK Süper Lig puan durumu, maç fikstürü, kupa müzesi ve kulüp tarihi.">
+  <title>Ana Sayfa | Kara Kartal 1903</title>
+  <script>try{if(localStorage.getItem("tema")==="koyu")document.documentElement.dataset.tema="koyu"}catch(e){}</script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip" href="#icerik">Ana içeriğe geç</a>
+  <nav class="ust" aria-label="Ana menü">
+    <a class="logo" href="{{ url_for('ana_sayfa') }}"><i></i>Kara Kartal <span>1903</span></a>
+    <button class="mb" type="button" aria-label="Menü" aria-expanded="false">☰</button>
+    <ul id="mn">
+      <li><a href="{{ url_for('ana_sayfa') }}" aria-current="page">Ana Sayfa</a></li>
+      <li><a href="{{ url_for('icerikler') }}">İçerikler</a></li>
+      <li><a href="{{ url_for('hakkinda') }}">Hakkında</a></li>
+      <li><button class="tema" id="temaBtn" type="button">🌙 Koyu Tema</button></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <span class="rozet">Siyah Beyaz Tek Yürek</span>
+    <h1>Kara Kartal Taraftar Portalı</h1>
+    <p>2026/2027 sezonu güncel Süper Lig puan durumu, maç fikstürü, kupa müzesi ve kulüp tarihi tek adreste.</p>
+    <p><strong>Kime hitap ediyor?</strong> Güncel fikstürü, puan durumunu ve kulüp tarihini tek yerden takip etmek isteyen Beşiktaş taraftarlarına.</p>
+    <div class="hero-aksiyon">
+      <a class="btn kirmizi" href="#maclar">📅 Güncel Fikstürü İncele</a>
+      <a class="btn bos" href="{{ url_for('hakkinda') }}">ℹ️ Site Hakkında</a>
+      <a class="btn bos" href="{{ url_for('icerikler') }}">🔎 İçeriklerde Ara</a>
+    </div>
+
+    <div class="tabela">
+      <div>
+        <small id="sonraki-tur">SIRADAKİ KARŞILAŞMA • SÜPER LİG • 16. HAFTA</small>
+        <h2 id="sonraki-mac">Beşiktaş – Çaykur Rizespor</h2>
+        <small id="sonraki-detay">📍 Tüpraş Stadyumu, İstanbul • 20 Aralık 2026, 19:00</small>
+      </div>
+      <div class="led" aria-label="Maça kalan süre">
+        <div><strong id="c-g">--</strong><span>Gün</span></div>
+        <div><strong id="c-s">--</strong><span>Saat</span></div>
+        <div><strong id="c-d">--</strong><span>Dk</span></div>
+        <div><strong id="c-sn">--</strong><span>Sn</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="grid-2">
+      <div>
+        <div class="baslik-satir" id="puan-durumu">
+          <h2>Trendyol Süper Lig Puan Durumu</h2>
+          <span class="etiket lig">2026–2027 (15. Hafta)</span>
+        </div>
+        <div class="tablo-kutu">
+          <table class="puan-tablo">
+            <caption class="sr-only"> </caption>
+            <thead>
+              <tr>
+                <th scope="col" class="num">#</th>
+                <th scope="col">Takım</th>
+                <th scope="col" class="num">O</th>
+                <th scope="col" class="num">G</th>
+                <th scope="col" class="num">B</th>
+                <th scope="col" class="num">M</th>
+                <th scope="col" class="num">A:Y</th>
+                <th scope="col" class="num">AV</th>
+                <th scope="col" class="num">P</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">1</td>
+                <td>Galatasaray</td>
+                <td class="num">15</td>
+                <td class="num">12</td>
+                <td class="num">2</td>
+                <td class="num">1</td>
+                <td class="num">37:19</td>
+                <td class="num">+18</td>
+                <td class="num"><strong>38</strong></td>
+              </tr>
+              <tr>
+                <td class="num">2</td>
+                <td>Trabzonspor</td>
+                <td class="num">15</td>
+                <td class="num">11</td>
+                <td class="num">1</td>
+                <td class="num">3</td>
+                <td class="num">32:11</td>
+                <td class="num">+21</td>
+                <td class="num"><strong>34</strong></td>
+              </tr>
+              <tr class="bjk">
+                <td class="num">3</td>
+                <td>🦅 Beşiktaş JK</td>
+                <td class="num">15</td>
+                <td class="num">10</td>
+                <td class="num">2</td>
+                <td class="num">3</td>
+                <td class="num">37:18</td>
+                <td class="num">+19</td>
+                <td class="num"><strong>32</strong></td>
+              </tr>
+              <tr>
+                <td class="num">4</td>
+                <td>Amed SFK</td>
+                <td class="num">15</td>
+                <td class="num">9</td>
+                <td class="num">3</td>
+                <td class="num">3</td>
+                <td class="num">35:19</td>
+                <td class="num">+16</td>
+                <td class="num"><strong>30</strong></td>
+              </tr>
+              <tr>
+                <td class="num">5</td>
+                <td>Fenerbahçe</td>
+                <td class="num">15</td>
+                <td class="num">8</td>
+                <td class="num">3</td>
+                <td class="num">4</td>
+                <td class="num">39:15</td>
+                <td class="num">+24</td>
+                <td class="num"><strong>27</strong></td>
+              </tr>
+              <tr>
+                <td class="num">6</td>
+                <td>Kasımpaşa</td>
+                <td class="num">15</td>
+                <td class="num">7</td>
+                <td class="num">6</td>
+                <td class="num">2</td>
+                <td class="num">23:16</td>
+                <td class="num">+7</td>
+                <td class="num"><strong>27</strong></td>
+              </tr>
+              <tr>
+                <td class="num">7</td>
+                <td>Kocaelispor</td>
+                <td class="num">15</td>
+                <td class="num">8</td>
+                <td class="num">3</td>
+                <td class="num">4</td>
+                <td class="num">20:14</td>
+                <td class="num">+6</td>
+                <td class="num"><strong>27</strong></td>
+              </tr>
+              <tr>
+                <td class="num">8</td>
+                <td>Başakşehir</td>
+                <td class="num">15</td>
+                <td class="num">7</td>
+                <td class="num">3</td>
+                <td class="num">5</td>
+                <td class="num">30:24</td>
+                <td class="num">+6</td>
+                <td class="num"><strong>24</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="kart" style="margin-top:0.85rem;padding:0.85rem 1.1rem">
+          <div class="form-seri" style="margin-top:0">
+            <strong>Ligde Son 5 Maç (Tıkla):</strong>
+            <button type="button" class="rozet-kutu g" data-skor="11. Hafta: Beşiktaş 3 – 0 Gençlerbirliği">G</button>
+            <button type="button" class="rozet-kutu g" data-skor="12. Hafta: Konyaspor 2 – 4 Beşiktaş">G</button>
+            <button type="button" class="rozet-kutu b" data-skor="13. Hafta: Beşiktaş 1 – 1 Galatasaray">B</button>
+            <button type="button" class="rozet-kutu g" data-skor="14. Hafta: Beşiktaş 6 – 2 Samsunspor">G</button>
+            <button type="button" class="rozet-kutu g" data-skor="15. Hafta: Gaziantep FK 1 – 3 Beşiktaş">G</button>
+          </div>
+          <small id="formDetay" role="status" aria-live="polite" style="color:var(--muted);font-weight:600">Skor detayını görmek için yukarıdaki harf kartlarına dokun.</small>
+        </div>
+      </div>
+
+      <div>
+        <div class="baslik-satir">
+          <h2>Skor Tahmini</h2>
+        </div>
+        <div class="kart">
+          <p>Sıradaki karşılaşma kaç kaç biter? Kartlardan skoru belirleyip tahminini kaydet:</p>
+          <form id="tform">
+            <div class="tahmin-grid">
+              <label class="kart" for="t1">
+                <strong id="tahminEv">Beşiktaş</strong>
+                <input type="number" id="t1" min="0" max="15" value="1">
+              </label>
+              <span><strong>VS</strong></span>
+              <label class="kart" for="t2">
+                <strong id="tahminDep">Çaykur Rizespor</strong>
+                <input type="number" id="t2" min="0" max="15" value="1">
+              </label>
+            </div>
+            <button class="btn kirmizi" style="width:100%" type="submit">Tahminimi Kaydet</button>
+          </form>
+          <p id="tdurum" role="status" aria-live="polite" style="margin-top:0.5rem;font-weight:600;color:var(--text)"></p>
+        </div>
+
+        <div class="kart" data-detay data-detay-bilgi="14 Aralık 2026 • Gaziantep Büyükşehir Stadyumu • Süper Lig 15. Hafta" style="margin-top:1rem">
+          <span class="etiket lig">Son Maç Özeti (15. Hafta)</span>
+          <h3>Gaziantep FK 1 – 3 Beşiktaş</h3>
+          <p>⚽ Gollerimiz: <strong>Oh Hyeon-gyu (2)</strong>, <strong>Dušan Vlahović</strong></p>
+          <p>⚽ Gaziantep FK: <strong>Sontje Hansen</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="maclar">
+      <div class="baslik-satir">
+        <h2>Aralık 2026 – Ocak 2027 Maç Kartlarımız</h2>
+        <a class="btn bos" href="#maclar">Tüm Sezon Fikstürü (13 Maç) →</a>
+      </div>
+
+      <div class="mac-grid" id="anaMacListe"></div>
+      <noscript>
+        <p class="bos-mesaj">Maç kartlarını görmek için JavaScript etkinleştirilmelidir.</p>
+      </noscript>
+    </section>
+
+    <section>
+      <div class="baslik-satir">
+        <h2>Öne Çıkan İçerikler</h2>
+        <a class="btn bos" href="{{ url_for('icerikler') }}">Tüm İçerikler ({{ toplam_icerik }}) →</a>
+      </div>
+      <div class="grid-3">
+        <a class="kart icerik-kart" href="{{ url_for('icerikler') }}">
+          <img src="{{ url_for('static', filename='img/Babahakkı.jpeg') }}" width="800" height="500" loading="lazy" alt="Baba Hakkı">
+          <div class="icerik-govde"><span class="etiket lig">Kaptan &amp; Başkan</span><h3>Baba Hakkı</h3></div>
+        </a>
+        <a class="kart icerik-kart" href="{{ url_for('icerikler') }}">
+          <img src="{{ url_for('static', filename='img/Yalçın.jpeg') }}" width="800" height="500" loading="lazy" alt="Efsane 10 numara Sergen Yalçın">
+          <div class="icerik-govde"><span class="etiket lig">Efsane 10 Numara</span><h3>Sergen Yalçın</h3></div>
+        </a>
+        <a class="kart icerik-kart" href="{{ url_for('icerikler') }}">
+          <img src="{{ url_for('static', filename='img/Beşiktaş.jpeg') }}" width="800" height="500" loading="lazy" alt="Tüpraş Stadyumu">
+          <div class="icerik-govde"><span class="etiket lig">Mekân</span><h3>Tüpraş Stadyumu</h3></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="kupalar">
+      <div class="baslik-satir">
+        <h2>Rakamlarla Beşiktaş JK</h2>
+      </div>
+      <div class="grid-3">
+        <a class="kart vurgu icerik-kart" href="#kupalar">
+          <img class="kupa-gorsel" src="{{ url_for('static', filename='img/Ligk.jpeg') }}" width="800" height="500" loading="lazy" alt="Süper Lig Şampiyonluk Kupası">
+          <div class="icerik-govde">
+            <span class="say">16</span>
+            <h3>Süper Lig Şampiyonluğu</h3>
+            <p>Göğsümüzdeki 3 yıldızın ve tek namağlup şampiyonluğun öyküsü.</p>
+          </div>
+        </a>
+        <a class="kart icerik-kart" href="#kupalar">
+          <img class="kupa-gorsel" src="{{ url_for('static', filename='img/Türkiyekupası.jpeg') }}" width="800" height="500" loading="lazy" alt="Türkiye Kupası">
+          <div class="icerik-govde">
+            <span class="say">11</span>
+            <h3>Türkiye Kupası</h3>
+            <p>Final gecelerinin değişmeyen galibi Kara Kartal.</p>
+          </div>
+        </a>
+        <a class="kart icerik-kart" href="{{ url_for('hakkinda') }}">
+          <img class="kupa-gorsel" src="{{ url_for('static', filename='img/Tarihi.jpeg') }}" width="800" height="500" loading="lazy" alt="Beşiktaş Tarihi ve Efsaneleri">
+          <div class="icerik-govde">
+            <span class="say">1903</span>
+            <h3>Asırlık Çınar</h3>
+            <p>Türkiye'nin ilk tescilli spor kulübünün tarihi ve efsaneleri.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a href="{{ url_for('ana_sayfa') }}">Ana Sayfa</a> •
+      <a href="{{ url_for('icerikler') }}">İçerikler</a> •
+      <a href="{{ url_for('hakkinda') }}">Hakkında</a>
+    </p>
+    <p style="margin-top:0.6rem">Resmî olmayan taraftar sitesidir. &copy; 2026 Kara Kartal 1903</p>
+  </footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="{{ url_for('static', filename='fikstur.js') }}"></script>
+</body>
+</html>

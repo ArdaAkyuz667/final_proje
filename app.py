@@ -1,5 +1,5 @@
 import sqlite3
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 from flask import Flask, jsonify, redirect, render_template, request, url_for
@@ -15,7 +15,7 @@ app = Flask(__name__)
 def initialize_database():
     DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
     if not DATABASE_PATH.exists():
-        with sqlite3.connect(DATABASE_PATH) as connection:
+        with closing(sqlite3.connect(DATABASE_PATH)) as connection:
             connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
 
 

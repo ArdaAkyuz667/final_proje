@@ -13,14 +13,11 @@ Kara Kartal 1903, Beşiktaş JK taraftarlarına hitap eden bir web sitesidir. Zi
 
 | Sayfa | Dosya | İçerik |
 |---|---|---|
-| Ana Sayfa | `index.html` | Site adı, hedef kitle, kısa tanıtım, içerik listesine bağlantı |
-| İçerikler | `icerikler.html` | 6 içerik kartı + başlığa göre arama |
-| Hakkında | `hakkimizda.html` | Konu seçme gerekçesi, sitenin ziyaretçiye faydası |
-| Maç Takvimi | `etkinlikler.html` | Karşılaşma kartları |
-| Kupalar | `kupalar.html` | Kupa listesi |
-| Taraftar Köşesi | `taraftar.html` | İlk 11 kurucu, mini quiz ve taraftar sezon kartı |
+| Ana Sayfa | `templates/index.html` | Puan durumu, maç kartları, veritabanındaki içerik sayısı |
+| İçerikler | `templates/icerikler.html` | SQLite kayıtları ve başlığa göre arama |
+| Hakkında | `templates/hakkinda.html` | Proje ve stadyum rehberi, içerik ekleme formu |
 
-Tüm sayfalar aynı gezinme menüsünü (navigation) ve `style.css` dosyasını kullanır.
+Flask sayfaları ortak gezinme menüsünü (`Ana Sayfa`, `İçerikler`, `Hakkında`) ve `static/style.css` dosyasını kullanır. İçerik ekleme formu Hakkında sayfasındadır.
 
 ## Arama özelliği (İçerikler sayfası)
 
@@ -31,7 +28,7 @@ Tüm sayfalar aynı gezinme menüsünü (navigation) ve `style.css` dosyasını 
 - Sonuç yoksa boş sonuç mesajı
 - Temizle düğmesi tüm kartları geri getirir
 
-Kod: `arama.js`
+Kod: `static/script.js`
 
 ## Geliştirme ortamı
 
@@ -39,31 +36,33 @@ GitHub Student Developer Pack üzerinden kullanılan GitHub Codespaces'te yaşan
 
 ## Çalıştırma adımları
 
-1. ZIP dosyasını bir klasöre çıkarın.
-2. Klasörü Visual Studio Code ile açın.
-3. `index.html` dosyasını tarayıcıda açın.
-   - VS Code'da **Live Server** eklentisi varsa: `index.html` → sağ tık → **Open with Live Server**
-   - Alternatif: `index.html` dosyasına çift tıklayıp tarayıcıda açın veya terminalde proje klasöründe `python3 -m http.server 8000` yazıp `http://localhost:8000` adresine gidin.
+1. Proje klasöründe sanal ortam oluşturup etkinleştirin:
+   - Windows: `python -m venv .venv` ardından `.venv\Scripts\activate`
+   - macOS/Linux: `python3 -m venv .venv` ardından `source .venv/bin/activate`
+2. Bağımlılıkları kurun: `python -m pip install -r requirements.txt`
+3. İlk kurulumda örnek verileri ekleyin: `python seed.py`
+4. Sunucuyu başlatın: `python app.py`
+5. `http://127.0.0.1:5000` adresini açın.
 
-Backend, veritabanı veya giriş (login) gerekmez; her şey tarayıcıda çalışır.
+Flask ve SQLite kullanılır. Veritabanı `data/site.db` konumunda tutulur. `app.py`, veritabanı yoksa şemayı otomatik oluşturur. Örnek kayıtları baştan yüklemek için `python seed.py` komutunu çalıştırın; bu komut mevcut veritabanını sıfırlar.
 
 ## Klasör yapısı
 
 ```
-25015221003_Arda_Akyuz/
-├── index.html
-├── icerikler.html
-├── hakkimizda.html
-├── etkinlikler.html
-├── kupalar.html
-├── taraftar.html
-├── style.css
-├── script.js
-├── arama.js
-├── fikstur.js
-├── img/                  (görseller)
-├── ekran-goruntuleri/    (normal arama, boş sonuç, mobil)
-├── README.md
-├── AI_NOTLARI.md
-└── TEST_NOTLARI.md
+final_proje/
+├── app.py
+├── schema.sql
+├── seed.py
+├── requirements.txt
+├── data/
+│   └── site.db
+├── templates/
+│   ├── index.html
+│   ├── icerikler.html
+│   └── hakkinda.html
+└── static/
+    ├── style.css
+    ├── script.js
+    ├── fikstur.js
+    └── img/              (görseller)
 ```

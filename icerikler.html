@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Beşiktaş JK efsaneleri, kurucuları ve simgeleri: içerik kartlarını başlığa göre anlık ara.">
+  <title>İçerikler &amp; Efsaneler | Kara Kartal 1903</title>
+  <script>try{if(localStorage.getItem("tema")==="koyu")document.documentElement.dataset.tema="koyu"}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#icerik">Ana içeriğe geç</a>
+  <nav class="ust" aria-label="Ana menü">
+    <a class="logo" href="index.html"><i></i>Kara Kartal <span>1903</span></a>
+    <button class="mb" type="button" aria-label="Menü" aria-expanded="false">☰</button>
+    <ul id="mn">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="etkinlikler.html">Maç Takvimi</a></li>
+      <li><a href="kupalar.html">Kupalar</a></li>
+      <li><a href="icerikler.html" aria-current="page">İçerikler</a></li>
+      <li><a href="hakkimizda.html">Hakkında</a></li>
+      <li><a href="taraftar.html">Taraftar Köşesi</a></li>
+      <li><button class="tema" id="temaBtn" type="button">🌙 Koyu Tema</button></li>
+    </ul>
+  </nav>
+
+  <header class="hero kucuk">
+    <span class="rozet">Efsaneler, Kurucular ve Simgeler</span>
+    <h1>Kulüp İçerikleri &amp; Efsaneler</h1>
+    <p>Asırlık Beşiktaş kültürünü oluşturan unutulmaz isimler ve simgeler. Aradığın başlığı yazmaya başla, kartlar anında filtrelensin; detay için kartlara tıkla.</p>
+  </header>
+
+  <main id="icerik">
+    <section>
+      <form class="kart arama-kutu" id="aramaForm" role="search" novalidate>
+        <div class="arama-ust">
+          <label class="arama-etiket" for="arama">🔎 Başlıklarda Ara</label>
+          <p class="sayac" id="sayac" role="status" aria-live="polite">📊 Sonuç Sayacı: <strong>6 / 6</strong> içerik gösteriliyor</p>
+        </div>
+        <div class="arama-satir">
+          <input type="search" id="arama" name="arama" placeholder="Örnek: Süleyman Seba, Baba Hakkı, Sergen Yalçın..." autocomplete="off">
+          <button class="btn kirmizi" type="button" id="temizle">Temizle</button>
+        </div>
+      </form>
+
+      <p class="bos-mesaj" id="bosMesaj" hidden>Aramana uygun içerik bulunamadı. Başka bir başlık dene ya da Temizle düğmesine bas.</p>
+
+      <div class="icerik-grid" id="liste">
+        <article class="kart icerik-kart" tabindex="0" role="button">
+          <img src="img/SüleymanSeba.jpeg" width="800" height="600" loading="lazy" alt="Onursal Başkan Süleyman Seba">
+          <div class="icerik-govde">
+            <span class="etiket lig">Onursal Başkan</span>
+            <h2>Süleyman Seba</h2>
+            <p>1984–2000 yılları arasında kulübümüze altın çağını yaşatan ve Türk sporuna "Beşiktaşlı duruşu" kavramını miras bırakan efsane başkanımız.</p>
+            <p class="bilgi"><strong>Dönem &amp; Başarı:</strong> 1984–2000 • 5 Lig, 4 Türkiye Kupası</p>
+          </div>
+        </article>
+
+        <article class="kart icerik-kart" tabindex="0" role="button">
+          <img src="img/Hakkı.jpeg" width="800" height="600" loading="lazy" alt="Kaptan ve Başkan Baba Hakkı">
+          <div class="icerik-govde">
+            <span class="etiket lig">Kaptan &amp; Başkan</span>
+            <h2>Baba Hakkı</h2>
+            <p>Hakkı Yeten; 439 maçta 382 golle kulüp tarihinin en golcü ismi ve saha içi otoritesiyle tüm rakiplerin saygı duyduğu unutulmaz lider.</p>
+            <p class="bilgi"><strong>İstatistik:</strong> 439 Maç • 382 Gol (Kulüp Rekoru)</p>
+          </div>
+        </article>
+
+        <article class="kart icerik-kart" tabindex="0" role="button">
+          <img src="img/SerefBey.jpeg" width="800" height="600" loading="lazy" alt="Futbol şubesinin kurucusu Şeref Bey">
+          <div class="icerik-govde">
+            <span class="etiket lig">Futbolun Kurucusu</span>
+            <h2>Şeref Bey</h2>
+            <p>1911 yılında Beşiktaş'ta futbol şubesini kuran ve Çırağan'daki tarihi Şeref Stadı'nı büyük fedakârlıklarla kulübümüze kazandıran vizyoner isim.</p>
+            <p class="bilgi"><strong>Miras:</strong> Futbol Şubesi Kurucusu ve Tarihi Şeref Stadı</p>
+          </div>
+        </article>
+
+        <article class="kart icerik-kart" tabindex="0" role="button">
+          <img src="img/Sergen.jpeg" width="800" height="600" loading="lazy" alt="Efsane 10 numara Sergen Yalçın">
+          <div class="icerik-govde">
+            <span class="etiket lig">Efsane 10 Numara</span>
+            <h2>Sergen Yalçın</h2>
+            <p>Öz kaynak düzeninden yetişip hem 100. yılda futbolcu (2003) hem de teknik direktör (2021) olarak çifte kupa şampiyonluğu yaşayan sembol isim.</p>
+            <p class="bilgi"><strong>Unvan:</strong> 2002–03 (Futbolcu) &amp; 2020–21 (Teknik Direktör) Şampiyonu</p>
+          </div>
+        </article>
+
+        <article class="kart icerik-kart" tabindex="0" role="button">
+          <img src="img/GordanMilne.jpeg" width="800" height="600" loading="lazy" alt="Efsane Teknik Direktör Gordon Milne">
+          <div class="icerik-govde">
+            <span class="etiket avrupa">Namağlup Şampiyon TD</span>
+            <h2>Gordon Milne</h2>
+            <p>Metin-Ali-Feyyaz (MAF) dönemiyle 1989–1992 arasında üst üste 3 şampiyonluk ve Türk futbol tarihinin tek namağlup lig zaferini kazandıran teknik adam.</p>
+            <p class="bilgi"><strong>Rekor:</strong> 1991–92 Namağlup Şampiyonluk &amp; 48 Maç Yenilmezlik</p>
+          </div>
+        </article>
+
+        <article class="kart icerik-kart" tabindex="0" role="button">
+          <img src="img/tupraş.jpeg" width="800" height="600" loading="lazy" alt="Tüpraş Stadyumu">
+          <div class="icerik-govde">
+            <span class="etiket lig">Mekân &amp; Mabed</span>
+            <h2>Tüpraş Stadyumu</h2>
+            <p>1947'de İnönü Stadı olarak açılan ve 2016'da modern mimarisiyle yenilenen, Boğaz'ın kıyısındaki dünyaca ünlü iç saha stadyumumuz.</p>
+            <p class="bilgi"><strong>Kapasite &amp; Konum:</strong> 42.590 Koltuk • Dolmabahçe, Beşiktaş</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a href="index.html">Ana Sayfa</a> •
+      <a href="etkinlikler.html">Maç Takvimi</a> •
+      <a href="kupalar.html">Kupalar</a> •
+      <a href="icerikler.html">İçerikler</a> •
+      <a href="hakkimizda.html">Hakkında</a> •
+      <a href="taraftar.html">Taraftar Köşesi</a>
+    </p>
+    <p style="margin-top:0.6rem">Resmî olmayan taraftar sitesidir. &copy; 2026 Kara Kartal 1903</p>
+  </footer>
+  <script src="script.js"></script>
+  <script src="arama.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Beşiktaş JK 2026–2027 Trendyol Süper Lig, UEFA Avrupa Ligi ve Ziraat Türkiye Kupası maç takvimi ve filtreleme aracı.">
+  <title>Maç Takvimi | Kara Kartal 1903</title>
+  <script>try{if(localStorage.getItem("tema")==="koyu")document.documentElement.dataset.tema="koyu"}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#icerik">Ana içeriğe geç</a>
+  <nav class="ust" aria-label="Ana menü">
+    <a class="logo" href="index.html"><i></i>Kara Kartal <span>1903</span></a>
+    <button class="mb" type="button" aria-label="Menü" aria-expanded="false">☰</button>
+    <ul id="mn">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="etkinlikler.html" aria-current="page">Maç Takvimi</a></li>
+      <li><a href="kupalar.html">Kupalar</a></li>
+      <li><a href="icerikler.html">İçerikler</a></li>
+      <li><a href="hakkimizda.html">Hakkında</a></li>
+      <li><a href="taraftar.html">Taraftar Köşesi</a></li>
+      <li><button class="tema" id="temaBtn" type="button">🌙 Koyu Tema</button></li>
+    </ul>
+  </nav>
+
+  <header class="hero kucuk">
+    <span class="rozet">2026–2027 Resmî Fikstürü</span>
+    <h1>Maç Takvimi (Kasım 2026 – Ocak 2027)</h1>
+    <p>Trendyol Süper Lig, UEFA Avrupa Ligi ve Ziraat Türkiye Kupası'ndaki güncel karşılaşma kartlarını filtrele, detay için kartlara tıkla.</p>
+  </header>
+
+  <main id="icerik">
+    <section>
+      <h2 class="sr-only">Karşılaşma Listesi ve Filtreler</h2>
+      <div class="kart filtre-kutu arama-kutu">
+        <div class="arama-ust">
+          <label class="arama-etiket" for="aranan">🔎 Fikstürde Karşılaşma veya Stadyum Ara</label>
+          <p class="sayac" id="sayim" role="status" aria-live="polite">📊 Sonuç Sayacı: <strong>13 / 13</strong> karşılaşma gösteriliyor</p>
+        </div>
+
+        <div class="arama-satir">
+          <input type="search" id="aranan" placeholder="Rakip takım veya stadyum ara (Örn: Galatasaray, Göztepe, Union)..." autocomplete="off" style="flex:1">
+          <button type="button" class="btn kirmizi" id="temizle">Sıfırla</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.8rem;padding-top:0.2rem">
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center">
+            <strong style="font-size:0.85rem">Turnuva:</strong>
+            <button type="button" class="chip secili" data-tur-filtre="hepsi">Tümü</button>
+            <button type="button" class="chip" data-tur-filtre="lig">Süper Lig</button>
+            <button type="button" class="chip" data-tur-filtre="avrupa">UEFA Avrupa Ligi</button>
+            <button type="button" class="chip" data-tur-filtre="kupa">Türkiye Kupası</button>
+          </div>
+
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center">
+            <strong style="font-size:0.85rem">Saha:</strong>
+            <button type="button" class="chip secili" data-saha-filtre="hepsi">Tümü</button>
+            <button type="button" class="chip" data-saha-filtre="ic">İç Saha</button>
+            <button type="button" class="chip" data-saha-filtre="dep">Deplasman</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="liste" class="mac-grid" data-mac-liste="tum"></div>
+      <noscript>
+        <p class="bos-mesaj">Fikstürü görmek için JavaScript etkinleştirilmelidir.</p>
+      </noscript>
+
+      <div id="bos" class="bos-mesaj" hidden style="margin-top:1rem">
+        <strong>Eşleşen maç kartı bulunamadı.</strong> Arama kutusunu temizleyip tekrar deneyin.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a href="index.html">Ana Sayfa</a> •
+      <a href="etkinlikler.html">Maç Takvimi</a> •
+      <a href="kupalar.html">Kupalar</a> •
+      <a href="icerikler.html">İçerikler</a> •
+      <a href="hakkimizda.html">Hakkında</a> •
+      <a href="taraftar.html">Taraftar Köşesi</a>
+    </p>
+    <p style="margin-top:0.6rem">Resmî olmayan taraftar sitesidir. &copy; 2026 Kara Kartal 1903</p>
+  </footer>
+  <script src="script.js"></script>
+  <script src="fikstur.js"></script>
+</body>
+</html>

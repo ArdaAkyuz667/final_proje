@@ -1460,24 +1460,130 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const normalize = (metin) => metin.trim().toLocaleLowerCase('tr-TR');
 
+    const aramaSatir = arama.parentElement;
+    aramaSatir.style.position = 'relative';
+    const oneriKutu = document.createElement('div');
+    oneriKutu.className = 'google-oneri-kutu';
+    oneriKutu.id = 'aramaOneri';
+    oneriKutu.setAttribute('role', 'listbox');
+    oneriKutu.hidden = true;
+    aramaSatir.appendChild(oneriKutu);
+
     const sayaciGuncelle = (gorunen) => {
       const deger = sayac.querySelector('strong');
       if (deger) deger.textContent = `${gorunen} / ${kayitlar.length}`;
     };
 
+    const vurgula = (oge, orijinal, sorgu) => {
+      if (!oge) return;
+      const kucuk = orijinal.toLocaleLowerCase('tr-TR');
+      const yer = sorgu ? kucuk.indexOf(sorgu) : -1;
+      if (yer === -1 || kucuk.length !== orijinal.length) {
+        oge.textContent = orijinal;
+        return;
+      }
+
+      const onu = document.createTextNode(orijinal.slice(0, yer));
+      const isaret = document.createElement('mark');
+      isaret.textContent = orijinal.slice(yer, yer + sorgu.length);
+      const sonu = document.createTextNode(orijinal.slice(yer + sorgu.length));
+      oge.replaceChildren(onu, isaret, sonu);
+    };
+
+    const oneriGuncelle = (hamSorgu, sorgu, eslesenler) => {
+      oneriKutu.textContent = '';
+      if (!sorgu) {
+        oneriKutu.hidden = true;
+        return;
+      }
+
+      const ustBilgi = document.createElement('div');
+      ustBilgi.className = 'oneri-ust-sayac';
+      const sol = document.createElement('span');
+      sol.append('🔎 Aranan: ');
+      const sorguB = document.createElement('b');
+      sorguB.textContent = `"${hamSorgu}"`;
+      sol.appendChild(sorguB);
+
+      const sag = document.createElement('span');
+      const sagB = document.createElement('b');
+      sagB.textContent = `${eslesenler.length} / ${kayitlar.length}`;
+      sag.append(sagB, ' eşleşme');
+      ustBilgi.append(sol, sag);
+      oneriKutu.appendChild(ustBilgi);
+
+      if (!eslesenler.length) {
+        const bosOneri = document.createElement('div');
+        bosOneri.className = 'oneri-bos';
+        bosOneri.textContent = 'Eşleşen başlık bulunamadı.';
+        oneriKutu.appendChild(bosOneri);
+      } else {
+        eslesenler.forEach((item) => {
+          const satir = document.createElement('button');
+          satir.type = 'button';
+          satir.className = 'oneri-satir';
+          satir.setAttribute('role', 'option');
+
+          if (item.resim) {
+            const img = document.createElement('img');
+            img.src = item.resim;
+            img.alt = '';
+            img.width = 42;
+            img.height = 42;
+            satir.appendChild(img);
+          }
+
+          const metinAlan = document.createElement('div');
+          metinAlan.className = 'oneri-metin';
+          const baslik = document.createElement('strong');
+          vurgula(baslik, item.metin, sorgu);
+          const etiket = document.createElement('small');
+          etiket.textContent = item.etiket;
+          metinAlan.append(baslik, etiket);
+          satir.appendChild(metinAlan);
+
+          satir.addEventListener('click', () => {
+            arama.value = item.metin;
+            filtrele();
+            oneriKutu.hidden = true;
+            item.kart.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+          oneriKutu.appendChild(satir);
+        });
+      }
+      oneriKutu.hidden = false;
+    };
+
     const filtrele = () => {
-      const sorgu = normalize(arama.value);
+      const hamSorgu = arama.value.trim();
+      const sorgu = normalize(hamSorgu);
       let gorunen = 0;
+      const eslesenler = [];
 
       liste.querySelectorAll('.icerik-kart').forEach((kart) => {
         const baslik = kart.dataset.baslik || '';
         const eslesme = !sorgu || normalize(baslik).includes(sorgu);
         kart.hidden = !eslesme;
-        if (eslesme) gorunen++;
+        if (eslesme) {
+          gorunen++;
+          const baslikEl = kart.querySelector('h2, h3');
+          const etiketEl = kart.querySelector('.etiket');
+          const imgEl = kart.querySelector('img');
+          const item = {
+            kart,
+            baslikEl,
+            metin: baslikEl ? baslikEl.textContent : baslik,
+            etiket: etiketEl ? etiketEl.textContent : '',
+            resim: imgEl ? imgEl.getAttribute('src') : ''
+          };
+          eslesenler.push(item);
+          vurgula(item.baslikEl, item.metin, sorgu);
+        }
       });
 
       sayaciGuncelle(gorunen);
       bosMesaj.hidden = gorunen !== 0 || !yuklendi;
+      oneriGuncelle(hamSorgu, sorgu, eslesenler);
     };
 
     const kartMetniOlustur = (kayit) => {
@@ -1560,10 +1666,28 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     arama.addEventListener('input', filtrele);
+    arama.addEventListener('focus', () => {
+      if (normalize(arama.value)) filtrele();
+    });
     temizle.addEventListener('click', () => {
       arama.value = '';
       filtrele();
+      oneriKutu.hidden = true;
       arama.focus();
+    });
+    arama.addEventListener('keydown', (olay) => {
+      if (olay.key === 'Escape') {
+        olay.preventDefault();
+        if (arama.value) {
+          arama.value = '';
+          filtrele();
+        } else {
+          oneriKutu.hidden = true;
+        }
+      }
+    });
+    document.addEventListener('click', (olay) => {
+      if (!aramaForm.contains(olay.target)) oneriKutu.hidden = true;
     });
     aramaForm.addEventListener('submit', (olay) => olay.preventDefault());
 

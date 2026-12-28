@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
       sonuc: 'g',
       sonucMetni: 'Sonuç: Gaziantep FK 1 – 3 Beşiktaş.',
       aciklama: 'Goller: Oh Hyeon-gyu (2), Vlahović; Gaziantep FK: Hansen.',
-      anaSayfada: true,
+      anaSayfada: false,
       adaylar: ['Oh Hyeon-gyu', 'D. Vlahović', 'Orkun Kökçü', 'A. Nübel']
     },
     {
@@ -233,10 +233,11 @@ document.addEventListener('DOMContentLoaded', () => {
       ev: 'Beşiktaş', dep: 'Çaykur Rizespor', mac: 'Beşiktaş – Çaykur Rizespor',
       yer: '📍 Tüpraş Stadyumu, İstanbul • 📺 beIN Sports 1',
       detay: '📍 Tüpraş Stadyumu, İstanbul • 20 Aralık 2026, 19:00',
-      sonuc: '',
-      sonucMetni: '',
-      aciklama: "Süper Lig'de 2026 yılının son maçı.",
-      anaSayfada: true
+      sonuc: 'g',
+      sonucMetni: 'Sonuç: Beşiktaş 3 – 0 Çaykur Rizespor.',
+      aciklama: 'Goller: Černý, Olaitan, Vlahović.',
+      anaSayfada: true,
+      adaylar: ['V. Černý', 'J. Olaitan', 'D. Vlahović', 'Orkun Kökçü']
     },
     {
       tarih: '2026-12-24T20:30:00+03:00',
@@ -246,9 +247,24 @@ document.addEventListener('DOMContentLoaded', () => {
       ev: 'Beşiktaş', dep: 'Eskişehirspor', mac: 'Beşiktaş – Eskişehirspor',
       yer: '📍 Tüpraş Stadyumu, İstanbul • 📺 ATV',
       detay: '📍 Tüpraş Stadyumu, İstanbul • 24 Aralık 2026, 20:30',
+      sonuc: 'g',
+      sonucMetni: 'Sonuç: Beşiktaş 5 – 0 Eskişehirspor.',
+      aciklama: 'Goller: Rashica (3), Kartal Kayra, Oh. Son 16 turuna yükseldik.',
+      anaSayfada: true,
+      adaylar: ['M. Rashica', 'Oh Hyeon-gyu', 'Kartal Kayra Yılmaz', 'Taylan Bulut']
+    },
+    {
+      tarih: '2027-01-14T23:59:00+03:00',
+      sayac: '2027-01-12T00:00:00+03:00',
+      gun: '12-14', ay: 'Ocak', saat: '--:--',
+      tur: 'Ziraat Türkiye Kupası • Son 16 Turu',
+      turKodu: 'kupa', saha: 'dep', sahaEtiket: 'Deplasman',
+      ev: 'Kasımpaşa', dep: 'Beşiktaş', mac: 'Kasımpaşa – Beşiktaş',
+      yer: '📍 Recep Tayyip Erdoğan Stadyumu, İstanbul',
+      detay: '📍 Recep Tayyip Erdoğan Stadyumu • 12-14 Ocak 2027',
       sonuc: '',
       sonucMetni: '',
-      aciklama: 'Tek maç eleme usulüyle oynanacak kupa mücadelesinde kazanan son 16 turuna yükselecek.',
+      aciklama: 'Tek maç eleme.',
       anaSayfada: true
     },
     {
@@ -382,7 +398,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if ($('#c-g')) {
     const simdi = new Date();
     const siradaki = FIKSTUR_26_27.find(m => tarihOku(m.tarih) > simdi) || FIKSTUR_26_27[FIKSTUR_26_27.length - 1];
-    const hedefTarih = tarihOku(siradaki.tarih);
+    const hedefTarih = tarihOku(siradaki.sayac || siradaki.tarih);
 
     if ($('#sonraki-tur')) $('#sonraki-tur').textContent = `SIRADAKİ KARŞILAŞMA • ${siradaki.tur.toLocaleUpperCase('tr-TR')}`;
     if ($('#sonraki-mac')) $('#sonraki-mac').textContent = siradaki.mac;
@@ -945,7 +961,7 @@ document.addEventListener('DOMContentLoaded', () => {
           goster(sonuc.hata || 'Mesaj kaydedilemedi. Lütfen tekrar deneyin.', 'var(--red)');
           return;
         }
-        goster('✅ Mesajınız başarıyla kaydedildi. Teşekkür ederiz.', 'var(--green)');
+        goster('✅ Mesajınız başarıyla kaydedildi! Teşekkür ederiz.', 'var(--green)');
         iletisimForm.reset();
       } catch (hata) {
         console.error('İletişim mesajı gönderilemedi:', hata);
